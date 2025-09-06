@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart</title>
+  <link rel="stylesheet" href="cart.css">
+   <header>
+    <h1>FreshBite</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+  <style>
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+    .cart-item img {
+      width: 80px;
+      margin-right: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your Cart 🛒</h1>
+  <div id="cartItems"></div>
+  <footer>
+    <p>&copy; 2025 FreshBite | All Rights Reserved</p>
+    <p>
+      <a href="#">Facebook</a> | 
+      <a href="#">Instagram</a> | 
+      <a href="#">Twitter</a>
+    </p>
+  </footer>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let cartContainer = document.getElementById("cartItems");
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+  } else {
+    cart.forEach(item => {
+      cartContainer.innerHTML += `
+        <div class="cart-item" style="display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px;border:1px solid #ddd;border-radius:8px;">
+          <img src="${item.img}" alt="${item.name}" style="width:80px;height:80px;object-fit:cover;border-radius:6px;">
+          <div>
+            <h3 style="margin:0;font-size:16px;">${item.name}</h3>
+            <p style="margin:5px 0;font-weight:bold;">$${item.price}</p>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+</body>
+</html>
